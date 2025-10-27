@@ -1,0 +1,33 @@
+{% extends 'home.html' %}
+{% load static %}
+{% block title %} show data {% endblock %}
+
+{% block content %}
+<a href="{% url 'firstfive' %}">firstfive</a>
+
+{% if showdata %}
+<table style="border: 2px dashed;">
+    <tr>
+        <th>sno</th>
+        <th>id</th>
+        <th>name</th>
+        <th>email</th>
+        
+    </tr>
+    {% for i in showdata %}
+    <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{i.id}}</td>
+        <td>{{i.pra_name}}</td>
+        <td>{{i.pra_email}}</td>
+    </tr>
+
+
+    {% endfor %}
+
+
+</table>
+{% endif %}
+
+
+{% endblock %}

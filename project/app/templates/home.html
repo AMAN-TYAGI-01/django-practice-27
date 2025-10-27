@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>{% block title %}Hello, world!{% endblock %}</title>
+  </head>
+  <body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">PRACTICE</a>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        
+
+        {% if data2 %}
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'home1' data2.id %}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'about' data2.id %}">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'dashboard' data2.id %}">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'showall' data2.id %}">Show</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'home' %}">Logout</a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+        <a class="nav-link active" href="{% url 'home' %}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'registration' %}">Registration</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'login' %}">Login</a>
+        </li>
+        
+        
+        {% endif %}
+
+      </ul>
+
+      {% if data2 %}
+      <form class="d-flex">
+        <img src="{{data2.image.url}}" width="50px" height="60px" style="border-radius: 50%; margin-right: 50px;" alt="">
+        <button class="btn btn-outline-success" type="button" style="text-transform: capitalize;">Welcome {{data2.name}}</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+{% block content %}
+<h1>Home page</h1>
+{% endblock %}
+
+</body>
+</html>

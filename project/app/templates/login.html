@@ -1,0 +1,14 @@
+{% extends 'home.html' %}
+{% block title %} login page {% endblock %}
+{% block content %}
+
+{{key2}}
+
+<form action="{% url 'login' %}" method="post">
+    {% csrf_token %}
+    EMAIL: <input type="email" name="email">
+    PASSWORD: <input type="password" name="password">
+    <input type="submit">
+</form>
+
+{% endblock %}

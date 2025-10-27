@@ -1,0 +1,37 @@
+{% extends 'home.html' %}
+{% load static %}
+
+{% block title %}Registration{% endblock %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+{% block content %}
+<div class="form-container">
+    {{ key1 }}
+    {{ key3 }}
+
+    <form action="{% url 'registration' %}" method="post" enctype="multipart/form-data" class="registration-form">
+        {% csrf_token %}
+
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email" required>
+
+        <label for="image">Image:</label>
+        <input type="file" name="image" id="image" required>
+
+        <label for="resume">Resume:</label>
+        <input type="file" name="resume" id="resume" required>
+
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password" required>
+
+        <label for="cpassword">Confirm Password:</label>
+        <input type="password" name="cpassword" id="cpassword" required>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+{% endblock %}
